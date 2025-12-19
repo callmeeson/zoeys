@@ -1,0 +1,6 @@
+-- PLACEHOLDER: Full Database Schema
+-- 
+-- 1. Export your local 'zoeys_billiard' database structure and data.
+-- 2. Paste the content here or replace this file with the dump.
+--
+-- This is required because the project does not have a complete migration history.

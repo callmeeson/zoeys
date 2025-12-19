@@ -1,0 +1,16 @@
+2025-12-18 19:20:50 - Return Code: 7
+Command: "C:/xampp/mysql/bin/mysqldump.exe" --column-statistics=0 --user="root" --host="localhost" "zoeys_billiard" > "C:\xampp\htdocs\zoeys\public\api\admin/../../../backups/backup_zoeys_billiard_2025-12-18_19-20-50.sql" 2>&1
+Output: 
+
+2025-12-18 19:22:05 - Return Code: 7
+Command: "C:/xampp/mysql/bin/mysqldump.exe" --column-statistics=0 --user=root --host=localhost zoeys_billiard > "C:\xampp\htdocs\zoeys\public\api\admin/../../../backups/backup_zoeys_billiard_2025-12-18_19-22-05.sql" 2>&1
+Output: 
+
+2025-12-18 19:22:07 - Return Code: 7
+Command: "C:/xampp/mysql/bin/mysqldump.exe" --column-statistics=0 --user=root --host=localhost zoeys_billiard > "C:\xampp\htdocs\zoeys\public\api\admin/../../../backups/backup_zoeys_billiard_2025-12-18_19-22-06.sql" 2>&1
+Output: 
+
+2025-12-18 20:06:13 - Return Code: 7
+Command: "C:/xampp/mysql/bin/mysqldump.exe" --column-statistics=0 --user=root --host=localhost zoeys_billiard > "C:\xampp\htdocs\zoeys\public\api\admin/../../../backups/backup_zoeys_billiard_2025-12-18_20-06-13.sql" 2>&1
+Output: 
+
