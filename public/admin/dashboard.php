@@ -575,7 +575,11 @@ if (staffLabels.length > 0) {
 
 // 3. PEAK HOURS
 const peakData = <?= json_encode(array_values($peakHoursData)) ?>;
-const peakLabels = Array.from({length: 24}, (_, i) => i + ':00');
+const peakLabels = Array.from({length: 24}, (_, i) => {
+    const ampm = i >= 12 ? 'PM' : 'AM';
+    const hour = i % 12 || 12;
+    return `${hour}:00 ${ampm}`;
+});
 
 new Chart(document.getElementById('peakChart'), {
     type: 'bar', // or line
