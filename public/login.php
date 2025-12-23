@@ -36,7 +36,7 @@ if (isset($_SESSION['user_id'])) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zoey's Login</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="<?= base_url('public/assets/js/tailwind.js') ?>"></script>
 
 
   <script>

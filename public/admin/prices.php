@@ -18,7 +18,7 @@ $tables = $stmt->fetchAll();
 <head>
 <meta charset="UTF-8">
 <title>Price Management</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<script src="<?= base_url('public/assets/js/tailwind.js') ?>"></script>
 </head>
 
 <body class="min-h-screen bg-[#0f3d1e] text-white">

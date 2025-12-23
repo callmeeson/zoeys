@@ -43,6 +43,8 @@ try {
           COALESCE(r.table_name_snapshot, t.name) AS table_room,
           r.time_in,
           r.time_out,
+          r.duration_minutes,
+          r.downpayment,
           r.total_cost,
           r.ktv_enabled,
           CONCAT(u.first_name, ' ', u.last_name) AS cashier,
@@ -77,8 +79,9 @@ try {
         'Reservation ID',
         'Customer',
         'Table / Room',
-        'Start Time',
-        'End Time',
+        'Time Range',
+        'Total Time',
+        'Downpayment (₱)',
         'Total Cost (₱)',
         'KTV',
         'Cashier',
@@ -86,14 +89,25 @@ try {
     ]);
 
     /* ROWS */
-    /* ROWS */
 foreach ($records as $r) {
+    // Use the pre-calculated duration_minutes from database and convert to HH:MM:SS
+    $totalMinutes = (int)$r['duration_minutes'];
+    $hours = floor($totalMinutes / 60);
+    $minutes = $totalMinutes % 60;
+    $seconds = 0; // Duration is stored in minutes
+    
+    $totalTime = sprintf('%02d:%02d:%02d', $hours, $minutes, $seconds);
+    
+    // Format time range (e.g., "2:00 PM - 4:30 PM")
+    $timeRange = date('g:i A', strtotime($r['time_in'])) . ' - ' . date('g:i A', strtotime($r['time_out']));
+    
     fputcsv($out, [
         'R-' . $r['reservation_id'],
         $r['customer'],
         $r['table_room'],
-        date('h:i A', strtotime($r['time_in'])),
-        date('h:i A', strtotime($r['time_out'])),
+        $timeRange,
+        $totalTime,
+        number_format((float)$r['downpayment'], 2),
         number_format((float)$r['total_cost'], 2),
         $r['ktv_enabled'] ? 'Yes' : 'No',
         $r['cashier'],

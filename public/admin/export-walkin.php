@@ -45,6 +45,10 @@ try {
             ws.end_time,
             ws.duration_minutes,
             ws.total_cost,
+            ws.player_1,
+            ws.player_2,
+            ws.player_3,
+            ws.player_4,
             wt.transaction_id,
             wt.amount_paid,
             CONCAT(u.first_name, ' ', u.last_name) AS cashier,
@@ -78,9 +82,9 @@ try {
     fputcsv($out, [
         'Transaction ID',
         'Table',
-        'Start Time',
-        'End Time',
-        'Minutes',
+        'Players',
+        'Time Range',
+        'Duration',
         'Total Cost (₱)',
         'Cashier',
         'Transaction Date'
@@ -90,12 +94,33 @@ try {
        WRITE ROWS
     ========================= */
     foreach ($rows as $r) {
+        // Combine players into a comma-separated string
+        $players = array_filter([
+            $r['player_1'],
+            $r['player_2'],
+            $r['player_3'],
+            $r['player_4']
+        ]);
+        $playersStr = implode(', ', $players);
+        
+        // Format time range (e.g., "2:00 PM - 3:00 PM")
+        $timeRange = date('g:i A', strtotime($r['start_time'])) . ' - ' . date('g:i A', strtotime($r['end_time']));
+        
+        // Format duration as HH:MM:SS
+        $totalMinutes = (int)$r['duration_minutes'];
+        $hours = floor($totalMinutes / 60);
+        $minutes = $totalMinutes % 60;
+        $seconds = 0; // Sessions are tracked in minutes
+        
+        // Time format (HH:MM:SS)
+        $durationStr = sprintf('%02d:%02d:%02d', $hours, $minutes, $seconds);
+        
         fputcsv($out, [
             'TX-' . $r['transaction_id'],
             $r['table_name'],
-            date('h:i A', strtotime($r['start_time'])),
-            date('h:i A', strtotime($r['end_time'])),
-            $r['duration_minutes'],
+            $playersStr,
+            $timeRange,
+            $durationStr,
             number_format((float)$r['total_cost'], 2),
             $r['cashier'],
             // ✅ Force Excel to keep as text, preserve 12-hour AM/PM

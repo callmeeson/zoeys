@@ -40,6 +40,7 @@ try {
           COALESCE(r.table_name_snapshot, t.name) AS table_room,
           r.time_in,
           r.time_out,
+          r.downpayment,
           r.total_cost,
           r.ktv_enabled,
           COALESCE(rt.cashier_name_snapshot, CONCAT(u.first_name, ' ', u.last_name)) AS cashier,
@@ -65,7 +66,7 @@ try {
 <meta charset="UTF-8">
 <title>Reservation Transactions</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://cdn.tailwindcss.com"></script>
+<script src="<?= base_url('public/assets/js/tailwind.js') ?>"></script>
 </head>
 
 <body class="min-h-screen bg-[#0f3d1e] text-white">
@@ -126,8 +127,8 @@ try {
   <th class="px-4 py-3">Reservation ID</th>
   <th class="px-4 py-3">Customer</th>
   <th class="px-4 py-3">Table / Room</th>
-  <th class="px-4 py-3">Start</th>
-  <th class="px-4 py-3">End</th>
+  <th class="px-4 py-3">Time Range</th>
+  <th class="px-4 py-3">Downpayment</th>
   <th class="px-4 py-3">Total Cost</th>
   <th class="px-4 py-3">KTV</th>
   <th class="px-4 py-3">Cashier</th>
@@ -143,13 +144,16 @@ try {
   </td>
 </tr>
 <?php else: ?>
-<?php foreach ($transactions as $t): ?>
+<?php foreach ($transactions as $t): 
+  // Format time range
+  $timeRange = date('g:i A', strtotime($t['time_in'] ?? 'now')) . ' - ' . date('g:i A', strtotime($t['time_out'] ?? 'now'));
+?>
 <tr class="hover:bg-white/5 transition">
   <td class="px-4 py-3 font-mono">R-<?= $t['reservation_id'] ?></td>
   <td class="px-4 py-3"><?= htmlspecialchars($t['customer'] ?? 'Unknown') ?></td>
   <td class="px-4 py-3"><?= htmlspecialchars($t['table_room'] ?? 'Unknown') ?></td>
-  <td class="px-4 py-3"><?= date('h:i A', strtotime($t['time_in'] ?? 'now')) ?></td>
-  <td class="px-4 py-3"><?= date('h:i A', strtotime($t['time_out'] ?? 'now')) ?></td>
+  <td class="px-4 py-3"><?= $timeRange ?></td>
+  <td class="px-4 py-3">₱<?= number_format((float)($t['downpayment'] ?? 0), 2) ?></td>
   <td class="px-4 py-3 font-semibold">₱<?= number_format((float)($t['total_cost'] ?? 0), 2) ?></td>
   <td class="px-4 py-3"><?= ($t['ktv_enabled'] ?? 0) ? 'Yes' : 'No' ?></td>
   <td class="px-4 py-3"><?= htmlspecialchars($t['cashier'] ?? 'Unknown') ?></td>
